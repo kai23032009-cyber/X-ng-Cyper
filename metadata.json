@@ -1,0 +1,6 @@
+{
+  "name": "Xưởng Số",
+  "description": "Website bán dụng cụ và phụ kiện máy tính tích hợp giỏ hàng, thanh toán trực tuyến, quản lý sản phẩm, đơn hàng và thống kê doanh thu theo ngày, tuần, tháng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

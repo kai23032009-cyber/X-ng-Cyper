@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Computer hardware tool or accessory available in the store catalog.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the product"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9_\\-]+$",
+          "description": "Unique product SKU identifier"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "man_hinh",
+            "laptop_pc",
+            "linh_kien",
+            "ban_phim",
+            "chuot",
+            "am_thanh",
+            "ghe_ban",
+            "gia_do",
+            "luu_tru",
+            "mang_wifi",
+            "dung_cu"
+          ],
+          "description": "Category slug"
+        },
+        "price": {
+          "type": "number",
+          "description": "Current selling price in VND (1000 to 500000000)"
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Optional list/original price in VND"
+        },
+        "stock": {
+          "type": "number",
+          "description": "Inventory quantity available (0 to 10000)"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Relative asset path or HTTPS image URL"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Product overview copy"
+        },
+        "specs": {
+          "type": "array",
+          "description": "Up to 8 short specification lines"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether highlighted in catalog"
+        },
+        "warrantyMonths": {
+          "type": "number",
+          "description": "Warranty period in months (0 to 60)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp on update"
+        }
+      },
+      "required": [
+        "name",
+        "sku",
+        "category",
+        "price",
+        "stock",
+        "imageUrl",
+        "description",
+        "specs",
+        "featured",
+        "warrantyMonths",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order containing bounded line items and PII protected by owner/admin RBAC.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9_\\-]+$",
+          "description": "Human-readable order code"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Recipient full name"
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s()]{8,20}$",
+          "description": "Recipient phone number"
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Recipient email address"
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "Delivery street address"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional delivery note"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["vietqr", "card", "cod"],
+          "description": "Selected payment method"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "paid", "refunded"],
+          "description": "Payment verification state"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "shipping", "completed", "cancelled"],
+          "description": "Order fulfillment lifecycle state"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Merchandise subtotal in VND"
+        },
+        "shippingFee": {
+          "type": "number",
+          "description": "Shipping fee in VND"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Grand total charged in VND"
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Total unit quantity across items (1 to 200)"
+        },
+        "primaryItemName": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Lead product title for compact table display"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded snapshot list of purchased items (1 to 20 entries)"
+        },
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Calendar day key (YYYY-MM-DD) for revenue rollups"
+        },
+        "orderDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Reporting timestamp (equals server time for customer orders)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "orderCode",
+        "userId",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "shippingAddress",
+        "note",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "itemCount",
+        "primaryItemName",
+        "items",
+        "dateKey",
+        "orderDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-provisioned RBAC lookup record for administrators.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Admin email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role name"
+        }
+      },
+      "required": ["email", "role"]
+    },
+    "StoreMeta": {
+      "title": "StoreMeta",
+      "description": "Store initialization sentinel document.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "Indicates demo catalog and orders were initialized"
+        },
+        "seededBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Admin UID that triggered seeding"
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when seeded"
+        }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Public computer tools and accessories catalog without PII."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders containing PII; strictly accessible to owner and admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Read-only RBAC admin registry checked by security rules."
+    },
+    "/storeMeta/{metaId}": {
+      "schema": { "$ref": "StoreMeta" },
+      "description": "Admin-only sentinel flags including demo seed state."
+    }
+  }
+}
